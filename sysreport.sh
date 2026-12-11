@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
 # sysreport.sh - Laporan kesehatan sistem ringkas untuk kebutuhan operasional
 set -euo pipefail
-readonly SCRIPT_NAME="$(basename "$0")"
+SCRIPT_NAME="$(basename "$0")"
+readonly SCRIPT_NAME
 readonly VERSION="1.0.0"
 THRESHOLD_DISK=80
 FORMAT="text"
@@ -16,7 +17,8 @@ Penggunaan: $SCRIPT_NAME [OPSI]
 -h Tampilkan bantuan ini
 Exit code: 0 = sehat, 2 = melewati ambang, 1 = galat penggunaan
 USAGE
-}disk_usage_pct() { df -P / | awk 'NR==2 { gsub("%","",$5); print $5 }'; }
+}
+disk_usage_pct() { df -P / | awk 'NR==2 { gsub("%","",$5); print $5 }'; }
 mem_used_pct() { free | awk '/^Mem:/ { printf "%.0f", $3/$2*100 }'; }
 proc_count() { ps -e --no-headers | wc -l; }
 main() {
