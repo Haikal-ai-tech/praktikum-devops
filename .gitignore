@@ -5,3 +5,8 @@ __pycache__/
 *.log
 app.log
 ringkasan-log.txt
+htmlcov/
+.coverage
+coverage.xml
+laporan-test.xml
+laporan-integrasi.xml
